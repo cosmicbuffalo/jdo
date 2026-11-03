@@ -1,0 +1,11 @@
+# Tools for recording jdo's demo. After `mise trust` and `mise install`:
+#   mise run demo   re-records the demo GIF and screenshot in demo/output
+
+[tools]
+vhs = "0.12.1"
+ttyd = "1.7.7"
+ffmpeg = "9.0.2"
+
+[tasks.demo]
+description = "Re-record the demo GIF and screenshot in demo/output"
+run = "demo/record.sh"
