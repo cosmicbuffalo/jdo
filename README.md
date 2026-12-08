@@ -6,6 +6,14 @@ A terminal UI client for **Jira** boards — see and work your team's board with
 
 > **Status:** reads the live board, moves cards through the workflow, edits description / acceptance criteria, and creates cards. Writing comments, clipboard and OAuth are still to come. Design notes are in [`docs/DESIGN.md`](docs/DESIGN.md).
 
+## Demo
+
+Grouping a sprint board by epic and by assignee, showing only your own cards, then moving one through the workflow:
+
+![jdo grouping a board by epic and by assignee, filtering to my cards, and moving a card to In Progress](demo/output/demo.gif)
+
+This recording uses a made-up Jira site, team and tickets; see [Recording the demo](#recording-the-demo).
+
 ## Install
 
 ```sh
@@ -142,6 +150,17 @@ team = "customfield_NNNNN"
 ```
 
 Unknown keys are reported rather than ignored, so a typo won't silently fall back. `auth = "oauth"` is accepted but not implemented yet (only API-token auth works).
+
+## Recording the demo
+
+The GIF and screenshot in `demo/output` come from the [VHS](https://github.com/charmbracelet/vhs) tape in `demo/`. It runs a release build of jdo against `demo/fake_jira.py`, a pretend Jira site with a synthetic board (Python standard library only), so recording needs no Jira account. Re-record after changing what the TUI shows. The repo's `mise.toml` pins the tools recording needs (`vhs`, `ttyd` and `ffmpeg`), so with [mise](https://mise.jdx.dev):
+
+```sh
+mise trust && mise install    # once
+mise run demo
+```
+
+Without mise, put those tools and `python3` on your `PATH` and run `demo/record.sh`. The first recording downloads a headless Chromium for VHS.
 
 ## License
 

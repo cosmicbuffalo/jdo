@@ -1,0 +1,11 @@
+# jdo's config for the demo recordings: the board and custom-field ids that
+# demo/fake_jira.py serves. The site comes from JIRA_BASE_URL (see setup.tape).
+[jira]
+board_id = 1
+
+[jira.fields]
+story_points = "customfield_10016"
+acceptance_criteria = "customfield_10035"
+sprint = "customfield_10020"
+epic_link = "customfield_10014"
+team = "customfield_10001"
